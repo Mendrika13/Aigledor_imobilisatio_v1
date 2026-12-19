@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="apj-core-page-recherche" default="patch-page-recherche" basedir=".">
+    <property name="source.dir" value="${basedir}/classe_cree/apj-core"/>
+    <property name="classes.dir" value="${basedir}/build-file/build-apj-core"/>
+    <property name="library.jar" value="${basedir}/build-file/lib/apj-core.jar"/>
+    <property name="war.library.jar" value="${basedir}/build-file/socobis_war/WEB-INF/lib/apj-core.jar"/>
+
+    <path id="apj-core.classpath">
+        <fileset dir="${basedir}/build-file/lib">
+            <include name="*.jar"/>
+        </fileset>
+        <fileset dir="${basedir}/build-file/ear">
+            <include name="socobis-ejb.jar"/>
+        </fileset>
+    </path>
+
+    <target name="clean">
+        <delete dir="${classes.dir}"/>
+    </target>
+
+    <target name="compile" depends="clean">
+        <mkdir dir="${classes.dir}"/>
+        <javac srcdir="${source.dir}"
+               destdir="${classes.dir}"
+               includes="affichage/PageRecherche.java,affichage/PageRechercheGroupe.java,affichage/PageRechercheMultiple.java,affichage/PageRechercheChoix.java,affichage/PageUpdateMultiple.java,affichage/FormulaireSommePage.java"
+               source="1.8"
+               target="1.8"
+               encoding="iso-8859-1"
+               includeantruntime="false"
+               debug="on">
+            <classpath refid="apj-core.classpath"/>
+            <sourcepath path="${classes.dir}"/>
+        </javac>
+    </target>
+
+    <target name="patch-page-recherche" depends="compile">
+        <jar destfile="${library.jar}" update="true">
+            <fileset dir="${classes.dir}">
+                <include name="affichage/PageRecherche.class"/>
+                <include name="affichage/PageRechercheGroupe.class"/>
+                <include name="affichage/PageRechercheMultiple.class"/>
+                <include name="affichage/PageRechercheChoix.class"/>
+                <include name="affichage/PageUpdateMultiple.class"/>
+                <include name="affichage/FormulaireSommePage.class"/>
+            </fileset>
+        </jar>
+        <copy file="${library.jar}" tofile="${war.library.jar}" overwrite="true"/>
+    </target>
+</project>

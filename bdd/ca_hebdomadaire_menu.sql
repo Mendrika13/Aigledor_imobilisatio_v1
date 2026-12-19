@@ -1,0 +1,1 @@
+INSERT INTO MENUDYNAMIQUE (ID, LIBELLE, ICONE, HREF, RANG, NIVEAU, ID_PERE) VALUES ('MNDN00000001148', 'CA hebdomadaire', 'bar_chart', 'module.jsp?but=vente/analyse/ca-hebdomadaire.jsp', 9, 3, 'MNDN000000010');
